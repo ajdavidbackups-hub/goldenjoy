@@ -18,7 +18,7 @@ FILE = {"home": "index.html", "services": "services.html", "packages": "packages
 
 e = html.escape
 
-LOGO = '<svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 22 12 12 22 2 12Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5 16.5 12 12 16.5 7.5 12Z" fill="currentColor"/></svg>'
+LOGO = '<img class="mark" src="{prefix}assets/images/logo-mark.png" alt="" width="38" height="38">'
 I = {
     "arrow": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     "ne": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -103,11 +103,11 @@ def layout(lang, page, body, prefix):
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:image" content="{SITE_URL}/assets/images/solution-company-formation.jpg">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f4f3ef" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d0d0c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5f7fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#071a3a" media="(prefers-color-scheme: dark)">
 <script>{THEME_INIT}</script>
 <noscript><style>.reveal,.split .line>span,.img-reveal{{opacity:1!important;transform:none!important;clip-path:none!important}}</style></noscript>
-<link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{prefix}assets/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?{fonts}&display=swap">
@@ -119,7 +119,7 @@ def layout(lang, page, body, prefix):
 <div class="progress" aria-hidden="true"></div>
 <header class="header" data-header>
   <div class="wrap header-in">
-    <a class="logo" href="{href(lang, 'home', prefix)}" aria-label="GOLDENJOY SOLUTIONS">{LOGO}<span>GOLDENJOY<small>SOLUTIONS</small></span></a>
+    <a class="logo" href="{href(lang, 'home', prefix)}" aria-label="GOLDENJOY SOLUTIONS">{LOGO.replace('{prefix}', prefix)}<span>GOLDENJOY<small>SOLUTIONS</small></span></a>
     <nav class="nav" id="nav" aria-label="Main">
       <ul>{nav}</ul>
       <a class="nav-contact" href="{href(lang, 'contact', prefix)}"{cur if page == 'contact' else ''}>{t['nav']['contact']} {I['arrow']}</a>

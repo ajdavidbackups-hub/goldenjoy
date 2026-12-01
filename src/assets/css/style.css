@@ -1,13 +1,13 @@
 /* GOLDENJOY SOLUTIONS — v2 minimal */
 :root {
-  --bg: #f4f3ef;
-  --bg-2: #ebe9e3;
-  --fg: #121211;
-  --muted: #6c6a65;
-  --line: rgba(18, 18, 17, .13);
-  --line-strong: rgba(18, 18, 17, .32);
-  --accent: #9c7a43;
-  --on-fg: #f4f3ef;
+  --bg: #f5f7fb;
+  --bg-2: #e8edf5;
+  --fg: #0a1f44;
+  --muted: #5d6b86;
+  --line: rgba(10, 31, 68, .13);
+  --line-strong: rgba(10, 31, 68, .32);
+  --accent: #9a7625;
+  --on-fg: #f5f7fb;
   --wa: #1f9d55;
   --sans: "Inter Tight", "Inter", system-ui, -apple-system, sans-serif;
   --body: "Inter", system-ui, -apple-system, sans-serif;
@@ -20,15 +20,15 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0d0d0c; --bg-2: #161614; --fg: #ecebe6; --muted: #8f8d87;
-    --line: rgba(236, 235, 230, .12); --line-strong: rgba(236, 235, 230, .3);
-    --accent: #cfae72; --on-fg: #0d0d0c; color-scheme: dark;
+    --bg: #071a3a; --bg-2: #0c2550; --fg: #eef2f9; --muted: #96a6c3;
+    --line: rgba(238, 242, 249, .14); --line-strong: rgba(238, 242, 249, .32);
+    --accent: #e2bf6b; --on-fg: #071a3a; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0d0d0c; --bg-2: #161614; --fg: #ecebe6; --muted: #8f8d87;
-  --line: rgba(236, 235, 230, .12); --line-strong: rgba(236, 235, 230, .3);
-  --accent: #cfae72; --on-fg: #0d0d0c; color-scheme: dark;
+  --bg: #071a3a; --bg-2: #0c2550; --fg: #eef2f9; --muted: #96a6c3;
+  --line: rgba(238, 242, 249, .14); --line-strong: rgba(238, 242, 249, .32);
+  --accent: #e2bf6b; --on-fg: #071a3a; color-scheme: dark;
 }
 .lang-zh { --sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; --body: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
 
@@ -99,8 +99,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .header-in { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .logo { display: inline-flex; align-items: center; gap: 10px; font-family: "Inter Tight", "Inter", sans-serif; font-weight: 600; letter-spacing: .14em; font-size: 15px; }
 .logo small { font-weight: 400; color: var(--muted); margin-left: 8px; letter-spacing: .14em; }
-.logo .mark { width: 22px; height: 22px; color: var(--accent); transition: transform .8s var(--ease); }
-.logo:hover .mark { transform: rotate(180deg); }
+.logo .mark { width: 38px; height: 38px; border-radius: 9px; object-fit: cover; box-shadow: 0 1px 6px rgba(7,26,58,.25); transition: transform .5s var(--ease); }
+.logo:hover .mark { transform: scale(1.06); }
 .nav { display: flex; align-items: center; gap: 40px; }
 .nav ul { display: flex; gap: 34px; }
 .nav ul a { font-size: 15px; display: block; overflow: hidden; height: 1.6em; position: relative; }
