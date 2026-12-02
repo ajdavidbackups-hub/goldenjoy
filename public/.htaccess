@@ -1,0 +1,5 @@
+# Force HTTPS and non-www
+RewriteEngine On
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://goldenjoysolutions.com%{REQUEST_URI} [L,R=301]

@@ -11,7 +11,7 @@ from content import T, CONTACT, JURISDICTIONS
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 OUT = ROOT / "public"
-SITE_URL = "https://ajdavidbackups-hub.github.io/goldenjoy"
+SITE_URL = "https://goldenjoysolutions.com"
 YEAR = 2026
 PAGES = ["home", "services", "packages", "about", "contact"]
 FILE = {"home": "index.html", "services": "services.html", "packages": "packages.html", "about": "about.html", "contact": "contact.html"}
@@ -458,6 +458,8 @@ def main():
             (d / FILE[p]).write_text(layout(lang, p, BUILDERS[p](lang, prefix), prefix), encoding="utf-8")
     sm = "".join(f"<url><loc>{SITE_URL}/{'' if l == 'zh' else 'en/'}{'' if p == 'home' else FILE[p][:-5]}</loc></url>" for l in ("zh", "en") for p in PAGES)
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>', encoding="utf-8")
+    host = SITE_URL.split("//", 1)[1]
+    (OUT / ".htaccess").write_text(f"# Force HTTPS and non-www\nRewriteEngine On\nRewriteCond %{{HTTPS}} off [OR]\nRewriteCond %{{HTTP_HOST}} ^www\\. [NC]\nRewriteRule ^ https://{host}%{{REQUEST_URI}} [L,R=301]\n", encoding="utf-8")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8")
     print("Built", len(PAGES) * 2, "pages into", OUT)
 
