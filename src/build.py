@@ -78,7 +78,7 @@ def layout(lang, page, body, prefix):
     slug = "" if page == "home" else FILE[page][:-5]
     canonical = f"{SITE_URL}/{'' if lang == 'zh' else 'en/'}{slug}"
     cur = ' aria-current="page"'
-    nav = "".join(f'<li><a href="{href(lang, p, prefix)}"{cur if p == page else ""}><span data-text="{e(t["nav"][p])}">{t["nav"][p]}</span></a></li>' for p in PAGES[1:4])
+    nav = "".join(f'<li><a href="{href(lang, p, prefix)}"{cur if p == page else ""}><span data-text="{e(t["nav"][p])}">{t["nav"][p]}</span></a></li>' for p in PAGES[0:4])
     other_href = prefix + ("en/" if other == "en" else "") + FILE[page]
     ld = {"@context": "https://schema.org", "@type": "ProfessionalService", "name": CONTACT["company"], "url": SITE_URL,
           "telephone": CONTACT["phone"], "email": CONTACT["email"],
